@@ -62,7 +62,7 @@ return <main className="workspace"><button className="back" onClick={back}>← B
 }
 function Field({label,children}){return <label className="field">{label}{children}</label>}
 function Percent(){const[a,A]=useState("250"),[b,B]=useState("15"),[mode,M]=useState("of");let n=mode==="of"?Number(a)*Number(b)/100:mode==="is"?(Number(b)?Number(a)/Number(b)*100:0):(Number(a)?(Number(b)-Number(a))/Math.abs(Number(a))*100:0);return <><Field label="Calculation"><select value={mode} onChange={e=>M(e.target.value)}><option value="of">What is X% of Y?</option><option value="is">X is what percentage of Y?</option><option value="change">Percentage change from X to Y</option></select></Field><div className="two"><Field label="First number"><input type="number" value={a} onChange={e=>A(e.target.value)}/></Field><Field label="Second number"><input type="number" value={b} onChange={e=>B(e.target.value)}/></Field></div><div className="answer">{Number.isFinite(n)?(mode==="of"?n.toLocaleString():n.toFixed(2)+"%"):"—"}</div></>}
-ReactDOM.createRoot(document.getElementById('root')).render(
+createRoot(document.getElementById('root')).render(
   <>
     <App />
     <Analytics />
