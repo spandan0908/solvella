@@ -1,8 +1,9 @@
+import { Analytics } from '@vercel/analytics/react';
 import React,{useMemo,useState} from "react";
 import{createRoot}from"react-dom/client";
 import{PDFDocument}from"pdf-lib";
 import{jsPDF}from"jspdf";
-import"./style.css";
+import './style.css';
 
 const tools=[
 {id:"imgpdf",name:"Image to PDF",cat:"PDF tools",desc:"Turn JPG and PNG images into a PDF.",icon:"▧",tone:"peach",tag:"Popular"},
